@@ -1,31 +1,36 @@
 import { useState } from "react";
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
-import AboutUs from "./components/AboutUs";
 import ProductList from "./components/ProductList";
+import AboutUs from "./components/AboutUs";
 import CartItem from "./components/CartItem";
-
-function Home({ setShow }) {
-  return (
-    <div className="landing background-image">
-      <h1>Welcome to Paradise Nursery</h1>
-      <p>Bringing Nature to Your Home</p>
-      <button onClick={() => setShow(true)}>Get Started</button>
-    </div>
-  );
-}
+import "./App.css";
 
 function App() {
-  const [show, setShow] = useState(false);
+  const [page, setPage] = useState("home");
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home setShow={setShow} />} />
-        <Route path="/about" element={<AboutUs />} />
-        <Route path="/plants" element={<ProductList show={show} />} />
-        <Route path="/cart" element={<CartItem />} />
-      </Routes>
-    </BrowserRouter>
+    <div>
+      <nav className="navbar">
+        <h2>e-plantShopping</h2>
+        <div>
+          <button onClick={() => setPage("home")}>Home</button>
+          <button onClick={() => setPage("products")}>Plants</button>
+          <button onClick={() => setPage("cart")}>Cart</button>
+        </div>
+      </nav>
+
+      {page === "home" && (
+        <div className="landing">
+          <h1>Welcome to Paradise Nursery</h1>
+          <button onClick={() => setPage("products")}>
+            Get Started
+          </button>
+        </div>
+      )}
+
+      {page === "products" && <ProductList />}
+      {page === "cart" && <CartItem />}
+      {page === "about" && <AboutUs />}
+    </div>
   );
 }
 
