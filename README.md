@@ -1,12 +1,11 @@
-# e-plantShopping
-# Paradise Nursery
+Project Name: e-plantShopping
 
-Shopping cart React project for online plant nursery.
+A React + Redux shopping cart application for an online plant store.
 
 Features:
-- Plant listing
-- Add to cart
+- Product listing with categories
+- Add to cart functionality
 - Update quantity
-- Delete item
-- Redux Toolkit
-- React Router
+- Remove items
+- Redux Toolkit state management
+- React Router navigation
