@@ -5,6 +5,14 @@ function CartItem() {
   const items = useSelector(state => state.cart.items);
   const dispatch = useDispatch();
 
+  const handleDecrease = (item) => {
+    if (item.quantity === 1) {
+      dispatch(removeItem(item.id));
+    } else {
+      dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }));
+    }
+  };
+
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -16,23 +24,21 @@ function CartItem() {
 
       {items.map(item => (
         <div key={item.id}>
+          <img src={item.img} width="50" alt={item.name} />
+
           <h4>{item.name}</h4>
           <p>₹{item.price}</p>
+
+          <p>Qty: {item.quantity}</p>
           <p>Total: ₹{item.price * item.quantity}</p>
 
-          <button
-            onClick={() =>
-              dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }))
-            }
-          >
+          <button onClick={() =>
+            dispatch(updateQuantity({ id: item.id, quantity: item.quantity + 1 }))
+          }>
             +
           </button>
 
-          <button
-            onClick={() =>
-              dispatch(updateQuantity({ id: item.id, quantity: item.quantity - 1 }))
-            }
-          >
+          <button onClick={() => handleDecrease(item)}>
             -
           </button>
 
@@ -46,6 +52,10 @@ function CartItem() {
 
       <button onClick={() => alert("Coming Soon")}>
         Checkout
+      </button>
+
+      <button onClick={() => window.location.reload()}>
+        Continue Shopping
       </button>
     </div>
   );
